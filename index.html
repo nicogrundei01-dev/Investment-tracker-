@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash Reserve Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cash Reserve Tracker</h1>
+            <p class="subtitle">Track inflows, outflows, and business runway</p>
+        </header>
+
+        <main>
+            <section class="cash-reserve-section">
+                <div class="section-header">
+                    <h2>Reserve Dashboard</h2>
+                    <button id="openModalBtn" class="btn-add" type="button">+ Add Entry</button>
+                </div>
+
+                <div class="reserve-grid">
+                    <article class="reserve-card">
+                        <p class="card-label">Total Inflows</p>
+                        <p id="totalInflows" class="card-value">$0.00</p>
+                    </article>
+                    <article class="reserve-card">
+                        <p class="card-label">Total Outflows</p>
+                        <p id="totalOutflows" class="card-value">$0.00</p>
+                    </article>
+                    <article class="reserve-card highlight">
+                        <p class="card-label">Net Reserve</p>
+                        <p id="netReserve" class="card-value">$0.00</p>
+                    </article>
+                    <article class="reserve-card">
+                        <p class="card-label">Estimated Runway</p>
+                        <p id="runway" class="card-value">0.0 mo</p>
+                    </article>
+                </div>
+
+                <div class="data-list">
+                    <h3>Recent Entries</h3>
+                    <ul id="reserveList" class="reserve-list"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="addModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Reserve Entry</h2>
+                <span id="closeModalBtn" class="close" role="button" tabindex="0" aria-label="Close modal">&times;</span>
+            </div>
+
+            <form id="addForm">
+                <div class="form-group">
+                    <label for="entryDate">Date</label>
+                    <input id="entryDate" name="entryDate" type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cashInflow">Cash Inflow ($)</label>
+                    <input id="cashInflow" name="cashInflow" type="number" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cashOutflow">Cash Outflow ($)</label>
+                    <input id="cashOutflow" name="cashOutflow" type="number" min="0" step="0.01" required>
+                </div>
+
+                <button class="btn-submit" type="submit">Save Entry</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
