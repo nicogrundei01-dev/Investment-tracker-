@@ -344,6 +344,19 @@ main {
     color: #e74c3c;
 }
 
+/* Inline form validation errors */
+.form-error {
+    display: block;
+    margin-top: 5px;
+    color: #e74c3c;
+    font-size: 0.85rem;
+}
+
+.form-group input[aria-invalid="true"] {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     header h1 {

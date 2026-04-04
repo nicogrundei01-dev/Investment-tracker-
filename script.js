@@ -115,6 +115,7 @@
 
     function closeModal() {
         modal.style.display = 'none';
+        clearFormErrors();
     }
 
     openModalBtn.addEventListener('click', openModal);
@@ -129,28 +130,53 @@
     });
 
     // ── Add Entry ─────────────────────────────────────────────────────────────
+    function showFormError(inputEl, message) {
+        const group = inputEl.closest('.form-group');
+        let errorEl = group.querySelector('.form-error');
+        if (!errorEl) {
+            errorEl = document.createElement('span');
+            errorEl.className = 'form-error';
+            errorEl.setAttribute('role', 'alert');
+            group.appendChild(errorEl);
+        }
+        errorEl.textContent = message;
+        inputEl.setAttribute('aria-invalid', 'true');
+        inputEl.focus();
+    }
+
+    function clearFormErrors() {
+        addForm.querySelectorAll('.form-error').forEach(el => el.remove());
+        addForm.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+    }
+
     addForm.addEventListener('submit', e => {
         e.preventDefault();
+        clearFormErrors();
 
-        const description = document.getElementById('entryDescription').value.trim();
-        const inflow      = parseFloat(document.getElementById('entryInflow').value)  || 0;
-        const outflow     = parseFloat(document.getElementById('entryOutflow').value) || 0;
+        const descriptionEl = document.getElementById('entryDescription');
+        const inflowEl      = document.getElementById('entryInflow');
+        const outflowEl     = document.getElementById('entryOutflow');
+        const description   = descriptionEl.value.trim();
+        const inflow        = parseFloat(inflowEl.value)  || 0;
+        const outflow       = parseFloat(outflowEl.value) || 0;
+
+        let valid = true;
 
         if (!description) {
-            alert('Please enter a description.');
-            document.getElementById('entryDescription').focus();
-            return;
+            showFormError(descriptionEl, 'Please enter a description.');
+            valid = false;
         }
 
         if (inflow === 0 && outflow === 0) {
-            alert('Please enter an inflow or outflow amount.');
-            document.getElementById('entryInflow').focus();
-            return;
+            showFormError(inflowEl, 'Please enter an inflow or outflow amount.');
+            valid = false;
         }
+
+        if (!valid) return;
 
         const entries = loadEntries();
         entries.push({
-            id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9),
+            id: crypto.randomUUID(),
             date: new Date().toISOString(),
             description,
             inflow:  inflow  > 0 ? inflow  : 0,
