@@ -325,6 +325,25 @@ main {
     }
 }
 
+/* Negative net reserve */
+.reserve-card.negative-net {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    border-left-color: #ee5a24;
+}
+
+.reserve-card.negative-net .card-label,
+.reserve-card.negative-net .card-value {
+    color: white;
+}
+
+.inflow-value {
+    color: #27ae60;
+}
+
+.outflow-value {
+    color: #e74c3c;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     header h1 {
