@@ -16,11 +16,22 @@
     const totalEntriesEl = document.getElementById('totalEntries');
     const netCard        = document.getElementById('netCard');
 
+    // ── Helpers ───────────────────────────────────────────────────────────────
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
     // ── Persistence ───────────────────────────────────────────────────────────
     function loadEntries() {
         try {
             return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-        } catch {
+        } catch (err) {
+            console.warn('Failed to parse stored entries; resetting.', err);
             return [];
         }
     }
@@ -82,14 +93,14 @@
             const li = document.createElement('li');
             li.innerHTML = `
                 <div class="entry-info">
-                    <div class="entry-date">${formatDate(entry.date)}</div>
+                    <div class="entry-date">${escapeHtml(formatDate(entry.date))}</div>
                     <div class="entry-values">
-                        <span class="entry-value">${entry.description}</span>
-                        ${entry.inflow  ? `<span class="entry-value inflow-value">+${formatCurrency(entry.inflow)}</span>`  : ''}
-                        ${entry.outflow ? `<span class="entry-value outflow-value">-${formatCurrency(entry.outflow)}</span>` : ''}
+                        <span class="entry-value">${escapeHtml(entry.description)}</span>
+                        ${entry.inflow  ? `<span class="entry-value inflow-value">+${escapeHtml(formatCurrency(entry.inflow))}</span>`  : ''}
+                        ${entry.outflow ? `<span class="entry-value outflow-value">-${escapeHtml(formatCurrency(entry.outflow))}</span>` : ''}
                     </div>
                 </div>
-                <button class="delete-btn" data-id="${entry.id}" aria-label="Delete entry">Delete</button>
+                <button class="delete-btn" data-id="${escapeHtml(entry.id)}" aria-label="Delete entry">Delete</button>
             `;
             reserveList.appendChild(li);
         });
@@ -139,7 +150,7 @@
 
         const entries = loadEntries();
         entries.push({
-            id: Date.now().toString(),
+            id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9),
             date: new Date().toISOString(),
             description,
             inflow:  inflow  > 0 ? inflow  : 0,
